@@ -1,0 +1,117 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "debugpy",
+            "request": "launch",
+            "name": "python:run",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "debugpy",
+            "request": "launch",
+            "name": "python:test",
+            "module": "pytest",
+            "args": ["-v", "tests/"],
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "debugpy",
+            "request": "launch",
+            "name": "python:module",
+            "module": "${input:pythonModule}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "bun",
+            "request": "launch",
+            "name": "bun:run",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "type": "bun",
+            "request": "launch",
+            "name": "bun:test",
+            "program": "${workspaceFolder}",
+            "runtimeArgs": ["test"],
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "type": "bun",
+            "request": "launch",
+            "name": "run:lint",
+            "program": "${workspaceFolder}",
+            "runtimeArgs": ["run", "lint"],
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "type": "bun",
+            "request": "launch",
+            "name": "run:format",
+            "program": "${workspaceFolder}",
+            "runtimeArgs": ["run", "format"],
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "zig:debug",
+            "program": "${workspaceFolder}/zig-out/bin/${input:zigBinary}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "zig:build"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "c:debug",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
+            "args": [],
+            "cwd": "${fileDirname}",
+            "preLaunchTask": "c:build:debug"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "cpp:debug",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
+            "args": [],
+            "cwd": "${fileDirname}",
+            "preLaunchTask": "cpp:build:debug"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "rust:debug",
+            "cargo": {
+                "args": ["build"],
+                "filter": {
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/src/rust",
+            "sourceLanguages": ["rust"]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "pythonModule",
+            "type": "promptString",
+            "description": "Python module to run",
+            "default": "src.python.main"
+        },
+        {
+            "id": "zigBinary",
+            "type": "promptString",
+            "description": "Zig binary name (from zig-out/bin/)",
+            "default": "main"
+        }
+    ]
+}

@@ -136,7 +136,7 @@ celerybeat.pid
 
 # Environments
 .env
-.envrc
+# .envrc  # Keep .envrc for direnv
 .venv
 env/
 venv/
@@ -205,3 +205,58 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ============================================
+# Additional ignores for CAIVAS project
+# ============================================
+
+# Nix
+result
+result-*
+.direnv/
+
+# Rust
+target/
+Cargo.lock
+
+# Zig
+zig-cache/
+zig-out/
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.out
+*.dSYM/
+src/c/[!.]*
+!src/c/*.c
+!src/c/*.h
+src/cpp/[!.]*
+!src/cpp/*.cpp
+!src/cpp/*.hpp
+!src/cpp/*.h
+
+# Node.js / Bun
+node_modules/
+bun.lockb
+
+# Models and data (keep .gitkeep)
+models/*
+!models/.gitkeep
+data/*
+!data/.gitkeep
+
+# Build directory
+build/*
+!build/.gitkeep
+
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# Jupyter local data
+.jupyter/

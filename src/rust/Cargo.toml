@@ -1,0 +1,13 @@
+[package]
+name = "caivas-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust ML learning experiments"
+
+[dependencies]
+ndarray = "0.15"
+rand = "0.8"
+
+[[bin]]
+name = "tensor_ops"
+path = "tensor_ops.rs"

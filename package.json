@@ -1,0 +1,23 @@
+{
+  "name": "caivas",
+  "version": "0.1.0",
+  "description": "CAIVAS - AI Learning and Development Workspace",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/ts/index.ts",
+    "test": "bun test",
+    "lint": "oxlint src/ts",
+    "lint:fix": "oxlint --fix src/ts",
+    "format": "oxfmt src/ts",
+    "format:check": "oxfmt --check src/ts",
+    "typecheck": "tsgo check",
+    "matrix": "bun run src/ts/matrix.ts",
+    "neural": "bun run src/ts/neural_net.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@typescript/native-preview": "latest",
+    "oxlint": "latest",
+    "oxfmt": "latest"
+  }
+}
