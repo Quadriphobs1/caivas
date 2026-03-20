@@ -38,7 +38,7 @@
         });
 
         # Python with AI/ML packages
-        pythonEnv = pkgs.python314.withPackages (ps: with ps; [
+        pythonEnv = pkgs.python313.withPackages (ps: with ps; [
           # Core ML/AI
           torch
           torchvision
@@ -107,7 +107,7 @@
             gnumake
             ninja
             pkg-config
-            gdb
+            # gdb       # Broken on macOS, uncomment on Linux
             lldb
             # valgrind  # Broken on macOS, uncomment on Linux
 
@@ -138,7 +138,7 @@
             # ===== Language Servers =====
             # Python LSP
             pyright
-            python314Packages.python-lsp-server
+            python313Packages.python-lsp-server
 
             # C/C++ LSP
             clang-tools  # clangd, clang-format
@@ -193,7 +193,7 @@
             # Register Jupyter kernel with Nix Python
             export JUPYTER_DATA_DIR="$PWD/.jupyter"
             mkdir -p "$JUPYTER_DATA_DIR/kernels"
-            python -m ipykernel install --user --name caivas --display-name "Python 3.14 (CAIVAS)" 2>/dev/null || true
+            python -m ipykernel install --user --name caivas --display-name "Python 3.13 (CAIVAS)" 2>/dev/null || true
 
             # Rust environment
             export RUST_BACKTRACE=1
